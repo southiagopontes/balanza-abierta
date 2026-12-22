@@ -23,11 +23,15 @@ Una app para tu balanza Bluetooth que puedes cambiar a tu gusto con ChatGPT, Cla
 
 ## Usarla
 
-La lectura por Bluetooth necesita una dirección `https`. La forma gratuita es GitHub Pages:
+Abre https://southiagopontes.github.io/balanza-abierta/ en tu teléfono y elige **Agregar a pantalla de inicio**.
+
+### Tener tu propia dirección
+
+Para usar tu versión con Bluetooth necesitas una dirección `https`. La forma gratuita es GitHub Pages:
 
 1. Crea una copia de este proyecto con **Fork**.
 2. En tu copia entra a **Settings > Pages**, elige la rama `main` y guarda.
-3. Abre en tu teléfono la dirección que aparece y elige **Agregar a pantalla de inicio**.
+3. Abre en tu teléfono la dirección que aparece.
 
 Para anotar a mano basta con abrir `index.html`.
 
