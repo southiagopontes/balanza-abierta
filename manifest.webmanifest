@@ -1,0 +1,15 @@
+{
+  "name": "Balanza Abierta",
+  "short_name": "Balanza",
+  "description": "Lee tu balanza Bluetooth y guarda tu historial en tu teléfono.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf0ed",
+  "theme_color": "#eaf0ed",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
