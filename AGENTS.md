@@ -9,12 +9,14 @@ Todo está en `index.html`, dividido en bloques numerados:
 1. Colores y medidas · 2. Base · 3. Navegación · 4. Ventanilla · 5. Historial · 6. Mi app (estilos)
 7. `Motor`: cálculos y Bluetooth, sin tocar la pantalla · 8. Datos · 9. Pantallas · 10. Lectura · 11. Instrucciones para la IA
 
+Es la misma app en Android, Windows y Mac. Desde 64rem de ancho la navegación pasa a la izquierda y Hoy se ve junto a Historial (función `ir`). Prueba cada cambio en ancho 375 y 1280.
+
 `sw.js` permite abrir sin internet. `prueba.test.js` prueba el bloque 7.
 
 ## Reglas
 
 - Un solo archivo, sin librerías, sin compilación y sin servidor.
-- Los datos no salen del teléfono. No agregues cuentas, anuncios ni analítica.
+- Los datos no salen del equipo. No agregues cuentas, anuncios ni analítica.
 - No cambies la clave `balanza-abierta-v1` ni el formato de `registros` sin convertir los datos existentes.
 - Todo cambio de datos pasa por `cambiar()`: parte de lo último guardado y devuelve `false` si no se pudo escribir. Avisa "Guardado" solo si funcionó.
 - Escribe texto en la página con `textContent`, nunca con `innerHTML`.

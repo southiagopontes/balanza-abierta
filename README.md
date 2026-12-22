@@ -1,8 +1,8 @@
 # Balanza Abierta
 
-Una app para tu balanza Bluetooth que puedes cambiar a tu gusto con ChatGPT, Claude, Codex o la IA que uses.
+Una app para tu balanza Bluetooth en Android, Windows y Mac, que puedes cambiar a tu gusto con ChatGPT, Claude, Codex o la IA que uses.
 
-- Guarda tu peso, tu historial y tu meta en tu propio teléfono.
+- Guarda tu peso, tu historial y tu meta en tu propio equipo.
 - Sin cuenta, sin anuncios y sin pagos.
 - Toda la app está en un solo archivo: `index.html`.
 
@@ -11,7 +11,8 @@ Una app para tu balanza Bluetooth que puedes cambiar a tu gusto con ChatGPT, Cla
 | Equipo | Leer la balanza por Bluetooth | Anotar a mano, historial y gráfico |
 |---|---|---|
 | Android con Chrome | Sí, si la balanza usa el estándar Bluetooth o ya tiene conector | Sí |
-| Computador con Chrome o Edge | Igual que en Android | Sí |
+| Windows con Chrome o Edge | Igual que en Android | Sí |
+| Mac con Chrome o Edge | Igual que en Android; Safari no lee Bluetooth | Sí |
 | iPhone y iPad | No, el navegador no lo permite | Sí |
 
 ### Balanzas
@@ -23,7 +24,15 @@ Una app para tu balanza Bluetooth que puedes cambiar a tu gusto con ChatGPT, Cla
 
 ## Usarla
 
-Abre https://southiagopontes.github.io/balanza-abierta/ en tu teléfono y elige **Agregar a pantalla de inicio**.
+Abre https://southiagopontes.github.io/balanza-abierta/ y toca **Instalar**. Queda con su ícono, abre en su propia ventana y funciona sin internet.
+
+| Equipo | Cómo instalarla |
+|---|---|
+| Android | En Chrome, botón **Instalar** de la app o menú **⋮ > Agregar a la pantalla principal** |
+| Windows | En Chrome o Edge, botón **Instalar** de la app o el ícono de instalar en la barra de direcciones |
+| Mac | En Chrome o Edge, igual que en Windows. La primera vez, macOS pide permiso para usar Bluetooth |
+
+Es la misma app en los tres: si la cambias una vez, cambia en todos. Cada equipo guarda sus propios pesos; para pasarlos usa **Descargar planilla** y **Cargar planilla**.
 
 ### Tener tu propia dirección
 
@@ -31,14 +40,14 @@ Para usar tu versión con Bluetooth necesitas una dirección `https`. La forma g
 
 1. Crea una copia de este proyecto con **Fork**.
 2. En tu copia entra a **Settings > Pages**, elige la rama `main` y guarda.
-3. Abre en tu teléfono la dirección que aparece.
+3. Abre en tu equipo la dirección que aparece.
 
 Para anotar a mano basta con abrir `index.html`.
 
 ## Hacerla tuya con una IA
 
 1. Sube `index.html` a tu IA.
-2. En la app abre **Mi app** y copia una instrucción. Hay para cambiar nombre y colores, agregar una meta con fecha, anotar medidas y preparar un resumen.
+2. En la app abre **Mi app** y copia una instrucción. Hay para cambiar nombre y colores, agregar una meta con fecha, anotar medidas, preparar un resumen y hacer un instalador para Windows o Mac.
 3. Pide el cambio, abre el archivo que te devuelva y reemplaza el tuyo.
 
 ### Si tu balanza se conecta y no muestra el peso
@@ -60,7 +69,7 @@ node --test
 
 ## Privacidad
 
-Los datos quedan en el navegador de tu teléfono y la app no los envía a ningún lugar. Si pegas tu registro o tu planilla en una IA, ese servicio sí los recibe.
+Los datos quedan en el navegador de tu equipo y la app no los envía a ningún lugar. Si pegas tu registro o tu planilla en una IA, ese servicio sí los recibe.
 
 No es un dispositivo médico.
 

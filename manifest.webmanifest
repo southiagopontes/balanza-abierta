@@ -1,7 +1,7 @@
 {
   "name": "Balanza Abierta",
   "short_name": "Balanza",
-  "description": "Lee tu balanza Bluetooth y guarda tu historial en tu teléfono.",
+  "description": "Lee tu balanza Bluetooth y guarda tu historial en tu equipo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

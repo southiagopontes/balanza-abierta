@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Balanza Abierta</title>
-<meta name="description" content="Lee tu balanza Bluetooth, guarda tu historial en tu teléfono y adapta la app con tu IA.">
+<meta name="description" content="Lee tu balanza Bluetooth, guarda tu historial en tu equipo y adapta la app con tu IA.">
 <meta name="theme-color" content="#eaf0ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1513" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -63,7 +63,8 @@ a { color: var(--acento); text-underline-offset: 3px; }
 
 .marco { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
-header select { max-width: 11rem; }
+header h1 { margin-right: auto; }
+header select { max-width: 11rem; min-width: 0; }
 
 button, select, input {
   font: inherit; color: inherit; min-height: 2.75rem; border-radius: var(--radio);
@@ -156,6 +157,20 @@ ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .4rem; max-width: 65c
   body { padding-bottom: 6rem; }
   .acciones { grid-template-columns: 1fr 1fr; }
 }
+/* Pantalla ancha (Windows y Mac): navegación a la izquierda, peso e historial juntos */
+@media (min-width: 64rem) {
+  body { padding: 0 0 2rem 13rem; }
+  .marco { max-width: 74rem; padding: 0 2rem; }
+  nav { inset: 0 auto 0 0; width: 13rem; border-top: 0; border-right: 1px solid var(--linea); padding: 1.25rem .75rem; }
+  nav div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  nav button { grid-auto-flow: column; justify-content: start; align-items: center; gap: .75rem; padding: 0 .75rem; font-size: 1rem; min-height: 2.75rem; border-radius: var(--radio); }
+  nav button:hover, nav button[aria-current="page"] { background: var(--fondo); }
+  nav [data-ir="historial"] { display: none; }
+  main.doble { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .doble .acciones { grid-template-columns: minmax(0, 1fr); }
+  #miapp, #ajustes { max-width: 44rem; }
+  .aviso { inset: auto 1rem 1.5rem 14rem; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -163,6 +178,7 @@ ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .4rem; max-width: 65c
 <div class="marco">
   <header>
     <h1>Balanza Abierta</h1>
+    <button id="instalar" hidden>Instalar</button>
     <select id="perfil" aria-label="Persona"></select>
   </header>
 
@@ -187,7 +203,7 @@ ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .4rem; max-width: 65c
       </form>
       <div class="bloque" id="vacio" hidden>
         <h2>Tu primer peso aparece aquí</h2>
-        <p>Léelo desde la balanza o anótalo a mano. Todo queda guardado solo en este teléfono, sin cuenta.</p>
+        <p>Léelo desde la balanza o anótalo a mano. Todo queda guardado solo en este equipo, sin cuenta.</p>
         <p><button id="ejemplo">Ver con datos de ejemplo</button></p>
       </div>
       <dl class="datos" id="datos"></dl>
@@ -240,6 +256,10 @@ ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .4rem; max-width: 65c
         <p class="falla" id="falla-perfil" role="alert"></p>
         <div class="fila"><button class="principal">Guardar cambios</button><button type="button" id="otra">Agregar persona</button></div>
       </form>
+      <div class="bloque">
+        <h2>Usarla como programa</h2>
+        <p>En Android, Windows y Mac la app se instala desde Chrome o Edge. Queda con su ícono, abre en su propia ventana y funciona sin internet. Usa el botón Instalar de arriba o el menú del navegador.</p>
+      </div>
       <div class="bloque">
         <h2>Diagnóstico Bluetooth</h2>
         <p>Cada marca de balanza habla a su manera. Si la tuya se conecta y no muestra el peso, aquí queda lo que envió. Con eso tu IA puede enseñarle a la app a leerla.</p>
@@ -546,12 +566,24 @@ function pintarPerfil() {
 }
 function pintar() { pintarPerfil(); pintarHoy(); pintarGrafico(); pintarTabla(); }
 
+const ancha = matchMedia('(min-width: 64rem)');
+let actual = 'hoy';
 function ir(a) {
-  ['hoy', 'historial', 'miapp', 'ajustes'].forEach(x => { $(x).hidden = x !== a; });
+  if (ancha.matches && a === 'historial') a = 'hoy';
+  const dos = ancha.matches && a === 'hoy'; actual = a;
+  document.querySelector('main').classList.toggle('doble', dos);
+  ['hoy', 'historial', 'miapp', 'ajustes'].forEach(x => { $(x).hidden = !(x === a || (dos && x === 'historial')); });
   document.querySelectorAll('nav button').forEach(b => b.dataset.ir === a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  scrollTo(0, 0); if (a === 'hoy') pintarHoy(); if (a === 'historial') pintarGrafico(); if (a === 'miapp') pintarIdeas();
+  scrollTo(0, 0); if (a === 'hoy') pintarHoy(intento?.dato.kg); if (a === 'historial' || dos) pintarGrafico(); if (a === 'miapp') pintarIdeas();
 }
 document.querySelectorAll('nav button').forEach(b => { b.onclick = () => ir(b.dataset.ir); });
+ancha.onchange = () => ir(actual);
+
+// Android, Windows y Mac: Chrome y Edge avisan cuando la app se puede instalar
+let instalador = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalador = e; $('instalar').hidden = false; });
+addEventListener('appinstalled', () => { $('instalar').hidden = true; avisar('App instalada. Búscala junto a tus otras apps.'); });
+$('instalar').onclick = () => { $('instalar').hidden = true; instalador?.prompt(); instalador = null; };
 
 /* 10. LECTURA */
 const bitacora = [];
@@ -593,12 +625,14 @@ $('leer').onclick = async () => {
     anotar('Error: ' + e.message);
     if (i.cerrado || i.dato.kg) return;
     cerrar(i);
-    $('estado').textContent = e.name === 'NotFoundError' ? 'No elegiste ninguna balanza. Enciéndela y prueba otra vez, o anota el peso a mano.' : 'No se pudo conectar. Acerca el teléfono, cierra la app original de la balanza y prueba otra vez.';
+    const hay = await navigator.bluetooth.getAvailability?.().catch(() => true);
+    if (intento) return;
+    $('estado').textContent = hay === false ? 'El Bluetooth está apagado o este equipo no lo tiene. Enciéndelo y prueba otra vez, o anota el peso a mano.' : e.name === 'NotFoundError' ? 'No elegiste ninguna balanza. Enciéndela y prueba otra vez, o anota el peso a mano.' : 'No se pudo conectar. Acerca la balanza, cierra la app original de la balanza y prueba otra vez.';
   }
 };
 if (!navigator.bluetooth) {
   $('leer').hidden = true; $('abrir-manual').classList.add('principal');
-  $('estado').textContent = 'Este navegador no lee Bluetooth. En Android usa Chrome; en otros equipos anota el peso que muestra la balanza.';
+  $('estado').textContent = 'Este navegador no lee Bluetooth. En Android, Windows y Mac usa Chrome; en otros equipos anota el peso que muestra la balanza.';
 }
 
 $('abrir-manual').onclick = () => { const f = $('manual'); f.hidden = !f.hidden; $('abrir-manual').setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('kg-manual').focus(); };
@@ -652,13 +686,14 @@ $('copiar-registro').onclick = () => copiar(bitacora.join('\n') || 'Sin lecturas
 $('limpiar-registro').onclick = () => { bitacora.length = 0; $('registro').textContent = 'Sin lecturas todavía.'; };
 
 /* 11. INSTRUCCIONES PARA LA IA */
-const REGLAS = 'Te adjunto index.html, una app web para balanzas Bluetooth hecha en un solo archivo, sin librerías ni servidor.\nDevuélveme el archivo completo y funcionando. Mantén los datos guardados en el teléfono, sin cuentas ni anuncios, y no borres la clave "balanza-abierta-v1", para no perder mi historial.\n\n';
+const REGLAS = 'Te adjunto index.html, una app web para balanzas Bluetooth hecha en un solo archivo, sin librerías ni servidor.\nDevuélveme el archivo completo y funcionando. Mantén los datos guardados en el equipo, sin cuentas ni anuncios, y no borres la clave "balanza-abierta-v1", para no perder mi historial.\n\n';
 const IDEAS = [
   ['Ponerle mi nombre y mis colores', () => 'Quiero que la app se llame "[nombre]" y use estos colores: [colores]. Cambia el título, el encabezado y las variables de color del bloque 1, en claro y oscuro. Revisa que el texto se lea bien sobre cada fondo.'],
   ['Enseñarle a leer mi balanza', () => 'Mi balanza se conecta pero la app no muestra el peso. Abajo está el registro de lo que envió.\nEn la pantalla de la balanza el peso era [peso] kg.\nEncuentra qué bytes traen el peso, agrega un conector a la lista CONECTORES del bloque 7 y explícame cómo lo comprobaste con mis números. Si el registro no alcanza, dime qué prueba hacer.\n\nRegistro:\n' + (bitacora.join('\n') || '[Primero conecta la balanza en Hoy. El registro aparece aquí solo.]')],
   ['Agregar una meta con fecha', () => 'Quiero escribir una fecha para llegar a mi meta. Muestra en Hoy cuántos kilos por semana faltan y compáralo con mi ritmo real de las últimas 4 semanas.'],
   ['Anotar también medidas o hábitos', () => 'Agrega un registro diario de [cintura, agua, horas de sueño] y muéstralo en Historial con su propio gráfico, separado del peso.'],
   ['Preparar un resumen para mi control', () => 'Agrega un botón que arme un resumen imprimible con mi gráfico, mis pesos por semana y mi ritmo, en una sola hoja.'],
+  ['Hacer un instalador para Windows o Mac', () => 'Crea un proyecto de escritorio con Electron que abra este index.html en su propia ventana. Maneja el evento select-bluetooth-device para que yo elija la balanza en una lista. Dame todos los archivos y explícame paso a paso, como a alguien que no programa, cómo generar el instalador en [Windows / Mac]. Dime también qué advertencia aparece si el instalador no lleva firma digital.'],
 ];
 function pintarIdeas() {
   $('ideas').replaceChildren(...IDEAS.map(([titulo, texto]) => {
